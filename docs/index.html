@@ -59,6 +59,7 @@
 				--border: #e2e8f0;
 				--code-bg: #f1f5f9;
 				--code-border: #cbd5e1;
+				--success: #10b981;
 
 				--font-display: 'Chakra Petch', system-ui, sans-serif;
 				--font-body: 'Manrope', system-ui, sans-serif;
@@ -128,6 +129,18 @@
 				padding: 0 0 5rem;
 				margin-bottom: 4rem;
 				position: relative;
+				animation: hero-fade-in 0.6s ease-out;
+			}
+
+			@keyframes hero-fade-in {
+				from {
+					opacity: 0;
+					transform: translateY(10px);
+				}
+				to {
+					opacity: 1;
+					transform: translateY(0);
+				}
 			}
 
 			.hero::after {
@@ -177,8 +190,9 @@
 					0 4px 12px rgba(0, 0, 0, 0.06),
 					0 2px 4px rgba(0, 0, 0, 0.04);
 				transition:
-					box-shadow 0.2s ease,
-					border-color 0.2s ease;
+					box-shadow 0.25s cubic-bezier(0.25, 1, 0.5, 1),
+					border-color 0.25s cubic-bezier(0.25, 1, 0.5, 1),
+					transform 0.25s cubic-bezier(0.25, 1, 0.5, 1);
 				min-width: 400px;
 				max-width: fit-content;
 				margin: 0 auto;
@@ -189,6 +203,24 @@
 				box-shadow:
 					0 6px 16px rgba(0, 0, 0, 0.08),
 					0 3px 6px rgba(0, 0, 0, 0.05);
+				transform: translateY(-1px);
+			}
+
+			.install-command.success {
+				border-color: var(--success);
+				animation: success-border-pulse 0.5s ease-out;
+			}
+
+			@keyframes success-border-pulse {
+				0% {
+					box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.3);
+				}
+				50% {
+					box-shadow: 0 0 0 8px rgba(16, 185, 129, 0);
+				}
+				100% {
+					box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+				}
 			}
 
 			.install-command code {
@@ -229,7 +261,20 @@
 			}
 
 			.copy-button.copied {
-				background: var(--accent-hover);
+				background: var(--success);
+				animation: success-pulse 0.4s ease-out;
+			}
+
+			@keyframes success-pulse {
+				0% {
+					transform: scale(1);
+				}
+				50% {
+					transform: scale(1.05);
+				}
+				100% {
+					transform: scale(1);
+				}
 			}
 
 			/* Hero logos */
@@ -279,6 +324,16 @@
 			.hero-logo-icon:hover svg {
 				color: var(--text);
 				transform: scale(1.1);
+			}
+
+			.hero-logo-icon:hover::before {
+				content: '';
+				position: absolute;
+				inset: -4px;
+				border-radius: 10px;
+				background: var(--accent);
+				opacity: 0.08;
+				pointer-events: none;
 			}
 
 			.hero-logo-icon::after {
@@ -349,6 +404,12 @@
 				font-size: 1.375rem;
 			}
 
+			@media (prefers-reduced-motion: reduce) {
+				.hero {
+					animation: none;
+				}
+			}
+
 			.quick-start code {
 				display: block;
 				margin-top: 0.5rem;
@@ -392,24 +453,26 @@
 			}
 
 			.copy-icon.copied {
-				color: #16a34a;
+				color: var(--success);
 				background: #dcfce7;
 				transform: scale(1.05);
 			}
 
 			.copy-icon.copied svg {
-				animation: checkmark 0.3s ease-out;
+				animation: checkmark-draw 0.4s cubic-bezier(0.25, 1, 0.5, 1);
 			}
 
-			@keyframes checkmark {
+			@keyframes checkmark-draw {
 				0% {
-					transform: scale(0);
+					transform: scale(0) rotate(-10deg);
+					opacity: 0;
 				}
 				50% {
-					transform: scale(1.2);
+					transform: scale(1.15) rotate(5deg);
 				}
 				100% {
-					transform: scale(1);
+					transform: scale(1) rotate(0);
+					opacity: 1;
 				}
 			}
 
@@ -445,6 +508,16 @@
 				background: var(--bg-card);
 				border: 1px solid var(--border);
 				border-radius: 8px;
+				transition:
+					border-color 0.2s ease,
+					box-shadow 0.2s ease,
+					transform 0.2s ease;
+			}
+
+			.skill:hover {
+				border-color: var(--accent-light);
+				box-shadow: 0 4px 12px rgba(30, 64, 175, 0.08);
+				transform: translateY(-2px);
 			}
 
 			.skill:last-child {
@@ -807,6 +880,7 @@
 				// Main copy button in hero
 				const copyButton = document.querySelector('.copy-button')
 				const codeElement = document.querySelector('.install-command code')
+				const installCommand = document.querySelector('.install-command')
 
 				if (copyButton && codeElement) {
 					copyButton.addEventListener('click', async function () {
@@ -816,10 +890,12 @@
 							await navigator.clipboard.writeText(text)
 							copyButton.textContent = 'Copied!'
 							copyButton.classList.add('copied')
+							if (installCommand) installCommand.classList.add('success')
 
 							setTimeout(function () {
 								copyButton.textContent = 'Copy'
 								copyButton.classList.remove('copied')
+								if (installCommand) installCommand.classList.remove('success')
 							}, 2000)
 						} catch (err) {
 							console.error('Failed to copy:', err)
@@ -846,9 +922,9 @@
 							await navigator.clipboard.writeText(text)
 							icon.classList.add('copied')
 
-							// Swap to checkmark
+							// Swap to checkmark with satisfying animation
 							icon.innerHTML =
-								'<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>'
+								'<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>'
 
 							setTimeout(function () {
 								icon.classList.remove('copied')
