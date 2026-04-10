@@ -131,9 +131,10 @@ a:focus-visible {
 }
 
 .install-command {
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    gap: 0.75rem;
+    justify-content: space-between;
+    gap: 1rem;
     background-color: var(--bg-card);
     border: 2px solid var(--border);
     border-radius: 12px;
@@ -141,6 +142,9 @@ a:focus-visible {
     font-size: 1rem;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06), 0 2px 4px rgba(0, 0, 0, 0.04);
     transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    min-width: 400px;
+    max-width: fit-content;
+    margin: 0 auto;
 }
 
 .install-command:hover {
@@ -153,6 +157,7 @@ a:focus-visible {
     border: none;
     padding: 0;
     font-size: 1em;
+    flex: 1;
 }
 
 .copy-button {
@@ -166,6 +171,8 @@ a:focus-visible {
     cursor: pointer;
     font-family: var(--font-body);
     transition: all 0.2s ease;
+    min-width: 5rem;
+    text-align: center;
 }
 
 .copy-button:hover {
