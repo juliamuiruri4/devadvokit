@@ -337,7 +337,33 @@ a:hover {
 
     <!-- JavaScript for copy button -->
     <script>
-        /* Copy-to-clipboard functionality */
+        document.addEventListener('DOMContentLoaded', function() {
+            const copyButton = document.querySelector('.copy-button');
+            const codeElement = document.querySelector('.install-command code');
+            
+            if (copyButton && codeElement) {
+                copyButton.addEventListener('click', async function() {
+                    const text = codeElement.textContent;
+                    
+                    try {
+                        await navigator.clipboard.writeText(text);
+                        copyButton.textContent = 'Copied!';
+                        copyButton.style.color = '#3fb950';
+                        
+                        setTimeout(function() {
+                            copyButton.textContent = 'Copy';
+                            copyButton.style.color = '';
+                        }, 2000);
+                    } catch (err) {
+                        console.error('Failed to copy:', err);
+                        copyButton.textContent = 'Error';
+                        setTimeout(function() {
+                            copyButton.textContent = 'Copy';
+                        }, 2000);
+                    }
+                });
+            }
+        });
     </script>
 </body>
 </html>
