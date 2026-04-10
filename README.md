@@ -39,6 +39,46 @@ Generates a speaker or author bio through a short Q&A. Controls for:
 
 At scale 1, the bio opens with your company and frames everything through your current role. At scale 5, your current employer is mentioned but not foregrounded — the bio leads with career-wide expertise and holds up regardless of where you work.
 
+### `/repurpose-talk`
+
+Converts a delivered talk into multiple content pieces for broader reach. Produces:
+- Blog post outline (H2 structure with section notes)
+- 5 LinkedIn post angles (different hook strategies)
+- 3 tweet thread starters
+- Newsletter section (150–200 words)
+- Cold pitch paragraph for third-party publication
+
+Works with just an abstract, or with full transcript/notes for more grounded outputs. Pulls quotable lines, flags demo content that won't translate to text, and notes claims needing source links. Checks content library for overlap with past work.
+
+### `/find-content-angles`
+
+Takes a single content piece and extracts multiple angles from it. Produces:
+- **Abstraction ladder** — specific problem solved, then 3 levels of generalization up to universal principle
+- **Audience pivots** — same insight reframed for different readers
+- **Controversy check** — surfaces defensible contrarian takes buried in your content
+- **"What this assumes"** — hidden assumptions that could each become their own piece
+
+Finds the seeds of future content in work you've already published.
+
+### `/find-series-opportunities`
+
+Analyzes your content library to find series patterns. Produces:
+- **Thematic clusters** — content grouped by underlying theme, not surface topic
+- **Repeated points** — where you made the same point from different angles without realizing it
+- **Incomplete arcs** — wrote parts 1 and 3 but part 2 is missing
+- **Series framing** — title and premise that makes relationships between pieces explicit
+
+Connects across your existing work rather than analyzing a single piece.
+
+### `/turn-incident-into-content`
+
+Converts user problems and support interactions into shareable content. Produces:
+- **TIL format** — short-form version for posts, threads, newsletters
+- **Full context format** — longer framework for blog posts or deep-dives
+- **Format recommendation** — whether this belongs in docs, blog, or talk
+
+Separates the tactical fix from the transferable lesson.
+
 ---
 
 ## Installation
@@ -67,6 +107,10 @@ npx skills update
 2. Run `/generate-cfp` whenever you need a conference proposal.
 3. Run `/build-talk-outline` to turn a CFP into a structured, timed outline.
 4. Run `/generate-bio` whenever you need a speaker or author bio.
+5. Run `/repurpose-talk` after delivering a talk to generate blog outlines, social posts, and newsletter sections.
+6. Run `/find-content-angles` to extract multiple angles from a single content piece.
+7. Run `/find-series-opportunities` to discover series patterns across your content library.
+8. Run `/turn-incident-into-content` to convert user problems into shareable content.
 
 All skills read your context automatically — no re-entering your details each time.
 

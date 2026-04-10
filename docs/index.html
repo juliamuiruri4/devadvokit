@@ -451,6 +451,7 @@
 				margin-left: 1.5rem;
 				margin-top: 0.75rem;
 				line-height: 1.6;
+				font-size: 1rem;
 			}
 
 			.skill li {
@@ -695,10 +696,20 @@
 			<!-- Skills -->
 			<section class="skills">
 				<article class="skill">
+					<h3><code>/generate-bio</code></h3>
+					<p>Generates speaker/author bios through short Q&A.</p>
+					<ul>
+						<li>Controls for: format, length, person (first/third)</li>
+						<li>Employer focus scale (1-5): from company-led to company-light</li>
+						<li>Multiple output styles: conference profile, LinkedIn, team page, etc</li>
+					</ul>
+				</article>
+
+				<article class="skill">
 					<h3><code>/generate-cfp</code></h3>
 					<p>Generates complete conference proposals through structured Q&A.</p>
 					<ul>
-						<li>Produces: abstract, extended abstract, 3 title variants, learning outcomes</li>
+						<li>Produces: abstract, 3 title variants, learning outcomes</li>
 						<li>Checks content library for overlap with past work</li>
 						<li>Calibrated to session format and your speaker context</li>
 					</ul>
@@ -715,12 +726,42 @@
 				</article>
 
 				<article class="skill">
-					<h3><code>/generate-bio</code></h3>
-					<p>Generates speaker/author bios through short Q&A.</p>
+					<h3><code>/repurpose-talk</code></h3>
+					<p>Converts delivered talks into multiple content pieces.</p>
 					<ul>
-						<li>Controls for: format, length, person (first/third)</li>
-						<li>Employer focus scale (1-5): from company-led to company-light</li>
-						<li>Multiple output styles: conference profile, LinkedIn, team page, podcast intro</li>
+						<li>Produces: blog outline, 5 LinkedIn angles, 3 tweet starters, newsletter section</li>
+						<li>Pulls quotable lines from transcripts when available</li>
+						<li>Checks content library for overlap with past work</li>
+					</ul>
+				</article>
+
+				<article class="skill">
+					<h3><code>/find-content-angles</code></h3>
+					<p>Extracts multiple angles from a single content piece.</p>
+					<ul>
+						<li>Abstraction ladder: specific to universal (4 levels)</li>
+						<li>Audience pivots: same insight for different readers</li>
+						<li>Controversy check: surfaces contrarian takes</li>
+					</ul>
+				</article>
+
+				<article class="skill">
+					<h3><code>/find-series-opportunities</code></h3>
+					<p>Finds series patterns across your content library.</p>
+					<ul>
+						<li>Thematic clusters by underlying theme</li>
+						<li>Repeated points from different angles</li>
+						<li>Incomplete arcs: missing middle pieces</li>
+					</ul>
+				</article>
+
+				<article class="skill">
+					<h3><code>/turn-incident-into-content</code></h3>
+					<p>Converts user problems into shareable content.</p>
+					<ul>
+						<li>Produces: TIL format and full context format</li>
+						<li>Separates tactical fix from transferable lesson</li>
+						<li>Checks for existing coverage in content library</li>
 					</ul>
 				</article>
 			</section>
