@@ -18,13 +18,15 @@
 /* Base */
 :root {
     --bg: #faf8f5;
+    --bg-warm: #faf5eb;
     --bg-card: #ffffff;
-    --text: #2d3a3a;
-    --text-muted: #5f7272;
-    --accent: #7a9e7e;
-    --accent-hover: #5a7e5e;
-    --border: #e0ddd8;
-    --code-bg: #f5f3f0;
+    --text: #1a1a1a;
+    --text-muted: #5f6a6a;
+    --accent: #2d5a3d;
+    --accent-light: #4a7a5d;
+    --accent-hover: #3d7050;
+    --border: #d8d4cc;
+    --code-bg: #f5f2ed;
     --code-border: #d8d5d0;
     
     --font-display: 'Bitter', Georgia, serif;
@@ -34,13 +36,13 @@
 
 body {
     font-family: var(--font-body);
-    font-size: 1rem;
+    font-size: 1.125rem;
     line-height: 1.65;
     color: var(--text);
-    background-color: var(--bg);
-    max-width: 720px;
+    background: linear-gradient(135deg, var(--bg) 0%, var(--bg-warm) 100%);
+    max-width: 740px;
     margin: 0 auto;
-    padding: 2.5rem 1.5rem;
+    padding: 4rem 1.5rem 6rem;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
@@ -84,39 +86,61 @@ a:hover {
 /* Hero */
 .hero {
     text-align: center;
-    padding: 3rem 0 4rem;
-    border-bottom: 1px solid var(--border);
-    margin-bottom: 3rem;
+    padding: 0 0 5rem;
+    margin-bottom: 4rem;
+    position: relative;
+}
+
+.hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 3px;
+    background: var(--accent);
+    border-radius: 2px;
 }
 
 .headline {
     font-family: var(--font-display);
-    font-size: clamp(2.25rem, 5vw, 3rem);
+    font-size: clamp(3.5rem, 10vw, 6rem);
     font-weight: 700;
-    margin-bottom: 0.5rem;
+    line-height: 1;
+    margin: 0 0 0.5rem;
     color: var(--text);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.03em;
 }
 
 .tagline {
     font-family: var(--font-body);
-    font-size: 1.125rem;
+    font-size: 1.375rem;
     font-weight: 400;
     font-style: italic;
     color: var(--text-muted);
-    margin-bottom: 2.25rem;
+    margin-bottom: 3rem;
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
 }
 
 .install-command {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.75rem;
     background-color: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 0.75rem 1rem;
-    font-size: 0.875rem;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem 1.5rem;
+    font-size: 1rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06), 0 2px 4px rgba(0, 0, 0, 0.04);
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.install-command:hover {
+    border-color: var(--accent-light);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08), 0 3px 6px rgba(0, 0, 0, 0.05);
 }
 
 .install-command code {
@@ -130,25 +154,90 @@ a:hover {
     background: var(--accent);
     border: none;
     color: white;
-    padding: 0.25rem 0.75rem;
-    border-radius: 4px;
-    font-size: 0.75rem;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    font-weight: 600;
     cursor: pointer;
     font-family: var(--font-body);
-    transition: background-color 0.2s ease;
+    transition: all 0.2s ease;
 }
 
 .copy-button:hover {
     background: var(--accent-hover);
+    transform: translateY(-1px);
 }
 
 .copy-button:active {
-    transform: scale(0.95);
+    transform: translateY(0) scale(0.98);
 }
 
 /* Quick Start */
 .quick-start {
-    margin-bottom: 3rem;
+    margin-bottom: 5rem;
+}
+
+.quick-start h2 {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 2rem;
+    color: var(--text);
+    position: relative;
+    display: inline-block;
+}
+
+.quick-start h2::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--accent);
+    border-radius: 2px;
+}
+
+.quick-start ol {
+    list-style: none;
+    counter-reset: step;
+}
+
+.quick-start li {
+    counter-increment: step;
+    margin-bottom: 2rem;
+    padding-left: 3.5rem;
+    position: relative;
+}
+
+.quick-start li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: -0.125rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--bg);
+    background: var(--accent);
+    font-size: 0.875rem;
+    width: 1.75rem;
+    height: 1.75rem;
+    line-height: 1.75rem;
+    text-align: center;
+    border-radius: 50%;
+}
+
+.quick-start code {
+    display: block;
+    margin-top: 0.5rem;
+}
+
+.quick-start .note {
+    display: block;
+    margin-top: 0.5rem;
+    color: var(--text-muted);
+    font-size: 0.9375rem;
+    font-style: italic;
 }
 
 .quick-start h2 {
@@ -208,22 +297,35 @@ a:hover {
 
 /* Skills */
 .skills {
-    margin-bottom: 3rem;
+    margin-bottom: 4rem;
 }
 
 .skills h2 {
     font-family: var(--font-display);
-    font-size: 1.375rem;
-    font-weight: 600;
-    margin-bottom: 1.25rem;
-    padding-bottom: 0.5rem;
-    border-bottom: 1px solid var(--border);
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 2.5rem;
+    color: var(--text);
+    position: relative;
+    display: inline-block;
+}
+
+.skills h2::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--accent);
+    border-radius: 2px;
 }
 
 .skill {
-    margin-bottom: 2rem;
-    padding-bottom: 2rem;
-    border-bottom: 1px solid var(--border);
+    margin-bottom: 2.5rem;
+    padding-bottom: 2.5rem;
+    padding-left: 1.5rem;
+    border-left: 3px solid var(--accent);
 }
 
 .skill:last-child {
@@ -234,9 +336,10 @@ a:hover {
 
 .skill h3 {
     font-family: var(--font-display);
-    font-size: 1.0625rem;
-    font-weight: 600;
-    margin-bottom: 0.5rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    color: var(--text);
 }
 
 .skill h3 code {
@@ -249,31 +352,34 @@ a:hover {
 
 .skill p {
     color: var(--text);
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.75rem;
+    font-size: 1.0625rem;
 }
 
 .skill ul {
     color: var(--text-muted);
-    margin-left: 1.25rem;
-    margin-top: 0.5rem;
+    margin-left: 1.5rem;
+    margin-top: 0.75rem;
+    line-height: 1.7;
 }
 
 .skill li {
-    margin-bottom: 0.25rem;
+    margin-bottom: 0.5rem;
 }
 
 /* Footer */
 .footer {
     text-align: center;
-    padding-top: 2rem;
-    margin-top: 2rem;
-    border-top: 1px solid var(--border);
+    padding-top: 3rem;
+    margin-top: 4rem;
+    border-top: 2px solid var(--border);
     color: var(--text-muted);
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
 }
 
 .footer a {
     color: var(--accent);
+    font-weight: 500;
 }
 
 .footer a:hover {
@@ -284,25 +390,34 @@ a:hover {
 /* Responsive */
 @media (max-width: 600px) {
     body {
-        padding: 1.5rem 1rem;
+        padding: 2.5rem 1.25rem 4rem;
     }
 
     .headline {
-        font-size: 1.75rem;
+        font-size: 2.75rem;
     }
 
     .tagline {
-        font-size: 1rem;
+        font-size: 1.125rem;
     }
 
     .install-command {
         flex-direction: column;
-        align-items: flex-start;
-        font-size: 0.8rem;
+        align-items: stretch;
+        gap: 0.75rem;
+        padding: 1rem 1.25rem;
     }
 
     .copy-button {
-        align-self: flex-end;
+        align-self: flex-start;
+    }
+
+    .skill {
+        padding-left: 1rem;
+    }
+
+    .quick-start li {
+        padding-left: 3rem;
     }
 }
     </style>
@@ -391,7 +506,7 @@ a:hover {
                     try {
                         await navigator.clipboard.writeText(text);
                         copyButton.textContent = 'Copied!';
-                        copyButton.style.backgroundColor = '#5a7e5e';
+                        copyButton.style.backgroundColor = '#3d7050';
                         
                         setTimeout(function() {
                             copyButton.textContent = 'Copy';
