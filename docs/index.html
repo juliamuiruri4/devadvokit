@@ -5,7 +5,263 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DevAdvokit — Agent Skills for DevRel Practitioners</title>
     <style>
-        /* CSS will be embedded here */
+/* Reset */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Base */
+:root {
+    --bg: #0f1419;
+    --bg-lighter: #1a1f26;
+    --text: #e6edf3;
+    --text-muted: #8b949e;
+    --accent: #58a6ff;
+    --border: #30363d;
+    --code-bg: #161b22;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text);
+    background-color: var(--bg);
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+}
+
+code {
+    font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Fira Code', 'Droid Sans Mono', 'Source Code Pro', monospace;
+    font-size: 0.9em;
+    background-color: var(--code-bg);
+    padding: 0.2em 0.4em;
+    border-radius: 4px;
+}
+
+pre {
+    background-color: var(--code-bg);
+    padding: 1em;
+    border-radius: 6px;
+    overflow-x: auto;
+}
+
+pre code {
+    background: none;
+    padding: 0;
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Hero */
+.hero {
+    text-align: center;
+    padding: 3rem 0 4rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 3rem;
+}
+
+.headline {
+    font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Fira Code', 'Droid Sans Mono', 'Source Code Pro', monospace;
+    font-size: 2.5rem;
+    font-weight: 400;
+    margin-bottom: 0.75rem;
+    color: var(--text);
+}
+
+.tagline {
+    font-size: 1.125rem;
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+}
+
+.install-command {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: var(--bg-lighter);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.75rem 1rem;
+    font-size: 0.875rem;
+}
+
+.install-command code {
+    background: none;
+    padding: 0;
+    font-size: 1em;
+}
+
+.copy-button {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    cursor: pointer;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.copy-button:hover {
+    background-color: var(--code-bg);
+    color: var(--text);
+}
+
+.copy-button:active {
+    transform: scale(0.95);
+}
+
+/* Quick Start */
+.quick-start {
+    margin-bottom: 3rem;
+}
+
+.quick-start h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.quick-start ol {
+    list-style: none;
+    counter-reset: step;
+}
+
+.quick-start li {
+    counter-increment: step;
+    margin-bottom: 1.25rem;
+    padding-left: 2.5rem;
+    position: relative;
+}
+
+.quick-start li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Fira Code', monospace;
+    font-weight: 600;
+    color: var(--accent);
+    font-size: 1.25rem;
+}
+
+.quick-start code {
+    display: block;
+    margin-top: 0.25rem;
+}
+
+.quick-start .note {
+    display: block;
+    margin-top: 0.25rem;
+    color: var(--text-muted);
+    font-size: 0.875rem;
+}
+
+/* Skills */
+.skills {
+    margin-bottom: 3rem;
+}
+
+.skills h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.skill {
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.skill:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.skill h3 {
+    font-size: 1.125rem;
+    margin-bottom: 0.5rem;
+}
+
+.skill h3 code {
+    font-size: 1rem;
+    background: none;
+    padding: 0;
+    color: var(--accent);
+}
+
+.skill p {
+    color: var(--text);
+    margin-bottom: 0.5rem;
+}
+
+.skill ul {
+    color: var(--text-muted);
+    margin-left: 1.25rem;
+    margin-top: 0.5rem;
+}
+
+.skill li {
+    margin-bottom: 0.25rem;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    padding-top: 2rem;
+    margin-top: 2rem;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 0.875rem;
+}
+
+.footer a {
+    color: var(--text-muted);
+}
+
+.footer a:hover {
+    color: var(--accent);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    body {
+        padding: 1.5rem 1rem;
+    }
+
+    .headline {
+        font-size: 1.75rem;
+    }
+
+    .tagline {
+        font-size: 1rem;
+    }
+
+    .install-command {
+        flex-direction: column;
+        align-items: flex-start;
+        font-size: 0.8rem;
+    }
+
+    .copy-button {
+        align-self: flex-end;
+    }
+}
     </style>
 </head>
 <body>
