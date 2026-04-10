@@ -1,589 +1,798 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DevAdvokit — Agent Skills for DevRel Practitioners</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
-    <style>
-/* Reset */
-*, *::before, *::after {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-/* Base */
-:root {
-    --bg: #f8fafc;
-    --bg-alt: #f1f5f9;
-    --bg-card: #ffffff;
-    --text: #1e293b;
-    --text-muted: #64748b;
-    --accent: #1e40af;
-    --accent-light: #3b82f6;
-    --accent-hover: #1d4ed8;
-    --border: #e2e8f0;
-    --code-bg: #f1f5f9;
-    --code-border: #cbd5e1;
-    
-    --font-display: 'Chakra Petch', system-ui, sans-serif;
-    --font-body: 'Manrope', system-ui, sans-serif;
-    --font-mono: 'SF Mono', 'Monaco', 'Inconsolata', 'Fira Code', monospace;
-}
-
-body {
-    font-family: var(--font-body);
-    font-size: 1.125rem;
-    line-height: 1.7;
-    color: var(--text);
-    background: var(--bg);
-    max-width: 720px;
-    margin: 0 auto;
-    padding: 4rem 1.5rem 6rem;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-}
-
-code {
-    font-family: var(--font-mono);
-    font-size: 0.875em;
-    background-color: var(--code-bg);
-    border: 1px solid var(--code-border);
-    padding: 0.15em 0.4em;
-    border-radius: 3px;
-}
-
-h1, h2, h3 {
-    font-family: var(--font-display);
-    font-weight: 600;
-    line-height: 1.2;
-}
-
-pre {
-    background-color: var(--code-bg);
-    padding: 1em;
-    border-radius: 6px;
-    overflow-x: auto;
-}
-
-pre code {
-    background: none;
-    padding: 0;
-}
-
-a {
-    color: var(--accent);
-    text-decoration: none;
-}
-
-a:hover {
-    text-decoration: underline;
-}
-
-a:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-    border-radius: 2px;
-}
-
-/* Hero */
-.hero {
-    text-align: center;
-    padding: 0 0 5rem;
-    margin-bottom: 4rem;
-    position: relative;
-}
-
-.hero::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 120px;
-    height: 3px;
-    background: var(--accent);
-    border-radius: 2px;
-}
-
-.headline {
-    font-family: var(--font-display);
-    font-size: clamp(2.5rem, 8vw, 4rem);
-    font-weight: 600;
-    line-height: 1.1;
-    margin: 0 0 0.5rem;
-    color: var(--text);
-    letter-spacing: 0;
-}
-
-.tagline {
-    font-family: var(--font-body);
-    font-size: 1.125rem;
-    font-weight: 500;
-    color: var(--text-muted);
-    margin-bottom: 3rem;
-    max-width: 480px;
-    margin-left: auto;
-    margin-right: auto;
-}
-
-.install-command {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    background-color: var(--bg-card);
-    border: 2px solid var(--border);
-    border-radius: 12px;
-    padding: 1rem 1.5rem;
-    font-size: 1rem;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06), 0 2px 4px rgba(0, 0, 0, 0.04);
-    transition: box-shadow 0.2s ease, border-color 0.2s ease;
-    min-width: 400px;
-    max-width: fit-content;
-    margin: 0 auto;
-}
-
-.install-command:hover {
-    border-color: var(--accent-light);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08), 0 3px 6px rgba(0, 0, 0, 0.05);
-}
-
-.install-command code {
-    background: none;
-    border: none;
-    padding: 0;
-    font-size: 1em;
-    flex: 1;
-}
-
-.copy-button {
-    background: var(--accent);
-    border: none;
-    color: white;
-    padding: 0.5rem 0;
-    border-radius: 6px;
-    font-size: 0.875rem;
-    font-weight: 600;
-    cursor: pointer;
-    font-family: var(--font-body);
-    transition: all 0.2s ease;
-    width: 5.5rem;
-    flex-shrink: 0;
-}
-
-.copy-button:hover {
-    background: var(--accent-hover);
-    transform: translateY(-1px);
-}
-
-.copy-button:active {
-    transform: translateY(0) scale(0.98);
-}
-
-.copy-button:focus-visible {
-    outline: 2px solid white;
-    outline-offset: 2px;
-}
-
-.copy-button.copied {
-    background: var(--accent-hover);
-}
-
-/* Main */
-main {
-    display: block;
-}
-
-/* Quick Start */
-.quick-start {
-    margin-bottom: 5rem;
-}
-
-.quick-start h2 {
-    font-family: var(--font-display);
-    font-size: 2rem;
-    font-weight: 700;
-    margin-bottom: 2rem;
-    color: var(--text);
-}
-
-.quick-start ol {
-    list-style: none;
-    counter-reset: step;
-}
-
-.quick-start li {
-    counter-increment: step;
-    margin-bottom: 2rem;
-    padding-left: 3.5rem;
-    position: relative;
-}
-
-.quick-start li::before {
-    content: counter(step);
-    position: absolute;
-    left: 0;
-    top: 0;
-    font-family: var(--font-display);
-    font-weight: 700;
-    color: var(--accent);
-    font-size: 1.375rem;
-}
-
-.quick-start code {
-    display: block;
-    margin-top: 0.5rem;
-}
-
-.code-snippet {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin-top: 0.5rem;
-}
-
-.code-snippet code {
-    margin-top: 0;
-}
-
-.copy-icon {
-    background: transparent;
-    border: none;
-    color: var(--text-muted);
-    padding: 0.25rem;
-    border-radius: 4px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
-}
-
-.copy-icon:hover {
-    color: var(--accent);
-    background: var(--code-bg);
-}
-
-.copy-icon:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-}
-
-.copy-icon.copied {
-    color: #16a34a;
-    background: #dcfce7;
-    transform: scale(1.05);
-}
-
-.copy-icon.copied svg {
-    animation: checkmark 0.3s ease-out;
-}
-
-@keyframes checkmark {
-    0% { transform: scale(0); }
-    50% { transform: scale(1.2); }
-    100% { transform: scale(1); }
-}
-
-.quick-start .note {
-    display: block;
-    margin-top: 0.5rem;
-    color: var(--text-muted);
-    font-size: 0.875rem;
-    font-style: italic;
-}
-
-.quick-start li:last-child .note {
-    font-size: 0.8rem;
-}
-
-/* Skills */
-.skills {
-    margin-bottom: 4rem;
-}
-
-.skills h2 {
-    font-family: var(--font-display);
-    font-size: 2rem;
-    font-weight: 700;
-    margin-bottom: 2.5rem;
-    color: var(--text);
-}
-
-.skill {
-    margin-top: 3rem;
-    padding: 1.5rem;
-    padding-left: 1.5rem;
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-}
-
-.skill:last-child {
-    margin-bottom: 0;
-}
-
-.skill h3 {
-    font-family: var(--font-display);
-    font-size: 1.5rem;
-    font-weight: 600;
-    margin-bottom: 0.75rem;
-    color: var(--text);
-}
-
-.skill h3 code {
-    font-size: 1rem;
-    background: none;
-    border: none;
-    padding: 0;
-    color: var(--accent);
-}
-
-.skill p {
-    color: var(--text);
-    margin-bottom: 0.75rem;
-}
-
-.skill ul {
-    color: var(--text-muted);
-    margin-left: 1.5rem;
-    margin-top: 0.75rem;
-    line-height: 1.6;
-}
-
-.skill li {
-    margin-bottom: 0.5rem;
-}
-
-.skill li:last-child {
-    margin-bottom: 0;
-}
-
-/* Footer */
-.footer {
-    text-align: center;
-    padding-top: 3rem;
-    margin-top: 4rem;
-    border-top: 2px solid var(--border);
-    color: var(--text-muted);
-    font-size: 1rem;
-}
-
-.footer a {
-    color: var(--accent);
-    font-weight: 500;
-}
-
-.footer a:hover {
-    color: var(--accent-hover);
-    text-decoration: underline;
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-    body {
-        padding: 3rem 1.25rem 5rem;
-    }
-
-    .headline {
-        font-size: clamp(2.25rem, 7vw, 3.5rem);
-    }
-
-    .skills h2,
-    .quick-start h2 {
-        font-size: 1.75rem;
-    }
-
-    .install-command {
-        min-width: auto;
-        width: 100%;
-        max-width: 100%;
-    }
-}
-
-@media (max-width: 600px) {
-    body {
-        padding: 2.5rem 1rem 4rem;
-    }
-
-    .headline {
-        font-size: 2.25rem;
-    }
-
-    .tagline {
-        font-size: 1rem;
-    }
-
-    .install-command {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0.75rem;
-        padding: 1rem;
-    }
-
-    .copy-button {
-        width: 100%;
-        align-self: stretch;
-    }
-
-    .skill {
-        padding: 1.25rem;
-    }
-
-    .quick-start li {
-        padding-left: 2.5rem;
-    }
-
-    .quick-start li::before {
-        font-size: 1.25rem;
-    }
-}
-    </style>
-</head>
-<body>
-    <main id="main">
-    <!-- Terminal Hero -->
-    <header class="hero">
-        <h1 class="headline">DevAdvokit</h1>
-        <p class="tagline">Agent skills for DevRel practitioners. Set up once, generate forever.</p>
-        <div class="install-command">
-            <code>npx skills add phazonoverload/devadvokit</code>
-            <button class="copy-button" aria-label="Copy install command" aria-live="polite">Copy</button>
-        </div>
-    </header>
-
-    <!-- Quick Start -->
-    <section class="quick-start">
-        <h2>Quick Start</h2>
-        <ol>
-            <li>
-                <strong>Install the skills</strong>
-                <div class="code-snippet">
-                    <code>npx skills add phazonoverload/devadvokit</code>
-                    <button class="copy-icon" aria-label="Copy command" title="Copy">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                    </button>
-                </div>
-            </li>
-            <li>
-                <strong>Set up your context</strong>
-                <div class="code-snippet">
-                    <code>/setup-devadvokit</code>
-                    <button class="copy-icon" aria-label="Copy command" title="Copy">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                    </button>
-                </div>
-                <span class="note">takes ~10 mins</span>
-            </li>
-            <li>
-                <strong>Use the skills below</strong>
-                <span class="note">generate proposals, build outlines, create bios</span>
-            </li>
-        </ol>
-    </section>
-
-    <!-- Skills -->
-    <section class="skills">
-        <article class="skill">
-            <h3><code>/generate-cfp</code></h3>
-            <p>Generates complete conference proposals through structured Q&A.</p>
-            <ul>
-                <li>Produces: abstract, extended abstract, 3 title variants, learning outcomes</li>
-                <li>Checks content library for overlap with past work</li>
-                <li>Calibrated to session format and your speaker context</li>
-            </ul>
-        </article>
-
-        <article class="skill">
-            <h3><code>/build-talk-outline</code></h3>
-            <p>Turns CFP abstracts into timed, structured outlines.</p>
-            <ul>
-                <li>Applies Patrick Winston principles throughout</li>
-                <li>Includes demo risk blocks with fallback plans</li>
-                <li>Consolidated risk summary with contingency plan</li>
-            </ul>
-        </article>
-
-        <article class="skill">
-            <h3><code>/generate-bio</code></h3>
-            <p>Generates speaker/author bios through short Q&A.</p>
-            <ul>
-                <li>Controls for: format, length, person (first/third)</li>
-                <li>Employer focus scale (1-5): from company-led to company-light</li>
-                <li>Multiple output styles: conference profile, LinkedIn, team page, podcast intro</li>
-            </ul>
-        </article>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <p>Project by <a href="https://lws.io">Kevin Lewis</a> · <a href="https://github.com/phazonoverload/devadvokit">GitHub</a></p>
-    </footer>
-
-    </main>
-
-    <!-- JavaScript for copy buttons -->
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            // Main copy button in hero
-            const copyButton = document.querySelector('.copy-button');
-            const codeElement = document.querySelector('.install-command code');
-            
-            if (copyButton && codeElement) {
-                copyButton.addEventListener('click', async function() {
-                    const text = codeElement.textContent;
-                    
-                    try {
-                        await navigator.clipboard.writeText(text);
-                        copyButton.textContent = 'Copied!';
-                        copyButton.classList.add('copied');
-                        
-                        setTimeout(function() {
-                            copyButton.textContent = 'Copy';
-                            copyButton.classList.remove('copied');
-                        }, 2000);
-                    } catch (err) {
-                        console.error('Failed to copy:', err);
-                        copyButton.textContent = 'Error';
-                        setTimeout(function() {
-                            copyButton.textContent = 'Copy';
-                        }, 2000);
-                    }
-                });
-            }
-            
-            // Copy icons in quick start
-            const copyIcons = document.querySelectorAll('.copy-icon');
-            
-            copyIcons.forEach(function(icon) {
-                icon.addEventListener('click', async function() {
-                    const codeEl = icon.previousElementSibling;
-                    if (!codeEl) return;
-                    
-                    const text = codeEl.textContent;
-                    const originalSVG = icon.innerHTML;
-                    
-                    try {
-                        await navigator.clipboard.writeText(text);
-                        icon.classList.add('copied');
-                        
-                        // Swap to checkmark
-                        icon.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
-                        
-                        setTimeout(function() {
-                            icon.classList.remove('copied');
-                            icon.innerHTML = originalSVG;
-                        }, 2000);
-                    } catch (err) {
-                        console.error('Failed to copy:', err);
-                    }
-                });
-            });
-        });
-    </script>
-</body>
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>DevAdvokit — Agent Skills for DevRel Practitioners</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Manrope:wght@400;500;600&display=swap"
+			rel="stylesheet"
+		/>
+		<style>
+			/* Reset */
+			*,
+			*::before,
+			*::after {
+				box-sizing: border-box;
+				margin: 0;
+				padding: 0;
+			}
+
+			/* Base */
+			:root {
+				--bg: #f8fafc;
+				--bg-alt: #f1f5f9;
+				--bg-card: #ffffff;
+				--text: #1e293b;
+				--text-muted: #64748b;
+				--accent: #1e40af;
+				--accent-light: #3b82f6;
+				--accent-hover: #1d4ed8;
+				--border: #e2e8f0;
+				--code-bg: #f1f5f9;
+				--code-border: #cbd5e1;
+
+				--font-display: 'Chakra Petch', system-ui, sans-serif;
+				--font-body: 'Manrope', system-ui, sans-serif;
+				--font-mono: 'SF Mono', 'Monaco', 'Inconsolata', 'Fira Code', monospace;
+			}
+
+			body {
+				font-family: var(--font-body);
+				font-size: 1.125rem;
+				line-height: 1.7;
+				color: var(--text);
+				background: var(--bg);
+				max-width: 720px;
+				margin: 0 auto;
+				padding: 4rem 1.5rem 6rem;
+				-webkit-font-smoothing: antialiased;
+				-moz-osx-font-smoothing: grayscale;
+			}
+
+			code {
+				font-family: var(--font-mono);
+				font-size: 0.875em;
+				background-color: var(--code-bg);
+				border: 1px solid var(--code-border);
+				padding: 0.15em 0.4em;
+				border-radius: 3px;
+			}
+
+			h1,
+			h2,
+			h3 {
+				font-family: var(--font-display);
+				font-weight: 600;
+				line-height: 1.2;
+			}
+
+			pre {
+				background-color: var(--code-bg);
+				padding: 1em;
+				border-radius: 6px;
+				overflow-x: auto;
+			}
+
+			pre code {
+				background: none;
+				padding: 0;
+			}
+
+			a {
+				color: var(--accent);
+				text-decoration: none;
+			}
+
+			a:hover {
+				text-decoration: underline;
+			}
+
+			a:focus-visible {
+				outline: 2px solid var(--accent);
+				outline-offset: 2px;
+				border-radius: 2px;
+			}
+
+			/* Hero */
+			.hero {
+				text-align: center;
+				padding: 0 0 5rem;
+				margin-bottom: 4rem;
+				position: relative;
+			}
+
+			.hero::after {
+				content: '';
+				position: absolute;
+				bottom: 0;
+				left: 50%;
+				transform: translateX(-50%);
+				width: 120px;
+				height: 3px;
+				background: var(--accent);
+				border-radius: 2px;
+			}
+
+			.headline {
+				font-family: var(--font-display);
+				font-size: clamp(2.5rem, 8vw, 4rem);
+				font-weight: 600;
+				line-height: 1.1;
+				margin: 0 0 0.5rem;
+				color: var(--text);
+				letter-spacing: 0;
+			}
+
+			.tagline {
+				font-family: var(--font-body);
+				font-size: 1.125rem;
+				font-weight: 500;
+				color: var(--text-muted);
+				margin-bottom: 3rem;
+				max-width: 480px;
+				margin-left: auto;
+				margin-right: auto;
+			}
+
+			.install-command {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 1rem;
+				background-color: var(--bg-card);
+				border: 2px solid var(--border);
+				border-radius: 12px;
+				padding: 1rem 1.5rem;
+				font-size: 1rem;
+				box-shadow:
+					0 4px 12px rgba(0, 0, 0, 0.06),
+					0 2px 4px rgba(0, 0, 0, 0.04);
+				transition:
+					box-shadow 0.2s ease,
+					border-color 0.2s ease;
+				min-width: 400px;
+				max-width: fit-content;
+				margin: 0 auto;
+			}
+
+			.install-command:hover {
+				border-color: var(--accent-light);
+				box-shadow:
+					0 6px 16px rgba(0, 0, 0, 0.08),
+					0 3px 6px rgba(0, 0, 0, 0.05);
+			}
+
+			.install-command code {
+				background: none;
+				border: none;
+				padding: 0;
+				font-size: 1em;
+				flex: 1;
+			}
+
+			.copy-button {
+				background: var(--accent);
+				border: none;
+				color: white;
+				padding: 0.5rem 0;
+				border-radius: 6px;
+				font-size: 0.875rem;
+				font-weight: 600;
+				cursor: pointer;
+				font-family: var(--font-body);
+				transition: all 0.2s ease;
+				width: 5.5rem;
+				flex-shrink: 0;
+			}
+
+			.copy-button:hover {
+				background: var(--accent-hover);
+				transform: translateY(-1px);
+			}
+
+			.copy-button:active {
+				transform: translateY(0) scale(0.98);
+			}
+
+			.copy-button:focus-visible {
+				outline: 2px solid white;
+				outline-offset: 2px;
+			}
+
+			.copy-button.copied {
+				background: var(--accent-hover);
+			}
+
+			/* Hero logos */
+			.hero-logos {
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				gap: 1rem;
+				margin-top: 1.5rem;
+			}
+
+			.hero-logos-label {
+				font-size: 0.875rem;
+				color: var(--text-muted);
+				font-weight: 500;
+			}
+
+			.hero-logos-row {
+				display: flex;
+				align-items: center;
+				gap: 0.75rem;
+			}
+
+			.hero-logo-icon {
+				position: relative;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				width: 36px;
+				height: 36px;
+				border-radius: 6px;
+				cursor: default;
+				transition: background-color 0.2s ease;
+			}
+
+			.hero-logo-icon svg {
+				color: var(--text-muted);
+				transition:
+					color 0.2s ease,
+					transform 0.2s ease;
+			}
+
+			.hero-logo-icon:hover {
+				background-color: var(--bg-card);
+			}
+
+			.hero-logo-icon:hover svg {
+				color: var(--text);
+				transform: scale(1.1);
+			}
+
+			.hero-logo-icon::after {
+				content: attr(data-tooltip);
+				position: absolute;
+				bottom: calc(100% + 8px);
+				left: 50%;
+				transform: translateX(-50%);
+				background: var(--text);
+				color: var(--bg);
+				font-size: 0.75rem;
+				font-weight: 500;
+				padding: 0.375rem 0.75rem;
+				border-radius: 4px;
+				white-space: nowrap;
+				opacity: 0;
+				visibility: hidden;
+				transition:
+					opacity 0.2s ease,
+					visibility 0.2s ease;
+				font-family: var(--font-body);
+				z-index: 10;
+			}
+
+			.hero-logo-icon:hover::after {
+				opacity: 1;
+				visibility: visible;
+			}
+
+			/* Main */
+			main {
+				display: block;
+			}
+
+			/* Quick Start */
+			.quick-start {
+				margin-bottom: 5rem;
+			}
+
+			.quick-start h2 {
+				font-family: var(--font-display);
+				font-size: 2rem;
+				font-weight: 700;
+				margin-bottom: 2rem;
+				color: var(--text);
+			}
+
+			.quick-start ol {
+				list-style: none;
+				counter-reset: step;
+			}
+
+			.quick-start li {
+				counter-increment: step;
+				margin-bottom: 2rem;
+				padding-left: 3.5rem;
+				position: relative;
+			}
+
+			.quick-start li::before {
+				content: counter(step);
+				position: absolute;
+				left: 0;
+				top: 0;
+				font-family: var(--font-display);
+				font-weight: 700;
+				color: var(--accent);
+				font-size: 1.375rem;
+			}
+
+			.quick-start code {
+				display: block;
+				margin-top: 0.5rem;
+			}
+
+			.code-snippet {
+				display: flex;
+				align-items: center;
+				gap: 0.5rem;
+				margin-top: 0.5rem;
+			}
+
+			.code-snippet code {
+				margin-top: 0;
+			}
+
+			.copy-icon {
+				background: transparent;
+				border: none;
+				color: var(--text-muted);
+				padding: 0.25rem;
+				border-radius: 4px;
+				cursor: pointer;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				transition:
+					color 0.2s ease,
+					background-color 0.2s ease,
+					transform 0.15s ease;
+			}
+
+			.copy-icon:hover {
+				color: var(--accent);
+				background: var(--code-bg);
+			}
+
+			.copy-icon:focus-visible {
+				outline: 2px solid var(--accent);
+				outline-offset: 2px;
+			}
+
+			.copy-icon.copied {
+				color: #16a34a;
+				background: #dcfce7;
+				transform: scale(1.05);
+			}
+
+			.copy-icon.copied svg {
+				animation: checkmark 0.3s ease-out;
+			}
+
+			@keyframes checkmark {
+				0% {
+					transform: scale(0);
+				}
+				50% {
+					transform: scale(1.2);
+				}
+				100% {
+					transform: scale(1);
+				}
+			}
+
+			.quick-start .note {
+				display: block;
+				margin-top: 0.5rem;
+				color: var(--text-muted);
+				font-size: 0.875rem;
+				font-style: italic;
+			}
+
+			.quick-start ol li:last-child .note {
+				margin-top: 0;
+			}
+
+			/* Skills */
+			.skills {
+				margin-bottom: 4rem;
+			}
+
+			.skills h2 {
+				font-family: var(--font-display);
+				font-size: 2rem;
+				font-weight: 700;
+				margin-bottom: 2.5rem;
+				color: var(--text);
+			}
+
+			.skill {
+				margin-top: 3rem;
+				padding: 1.5rem;
+				padding-left: 1.5rem;
+				background: var(--bg-card);
+				border: 1px solid var(--border);
+				border-radius: 8px;
+			}
+
+			.skill:last-child {
+				margin-bottom: 0;
+			}
+
+			.skill h3 {
+				font-family: var(--font-display);
+				font-size: 1.5rem;
+				font-weight: 600;
+				margin-bottom: 0.75rem;
+				color: var(--text);
+			}
+
+			.skill h3 code {
+				font-size: 1rem;
+				background: none;
+				border: none;
+				padding: 0;
+				color: var(--accent);
+			}
+
+			.skill p {
+				color: var(--text);
+				margin-bottom: 0.75rem;
+			}
+
+			.skill ul {
+				color: var(--text-muted);
+				margin-left: 1.5rem;
+				margin-top: 0.75rem;
+				line-height: 1.6;
+			}
+
+			.skill li {
+				margin-bottom: 0.5rem;
+			}
+
+			.skill li:last-child {
+				margin-bottom: 0;
+			}
+
+			/* Footer */
+			.footer {
+				text-align: center;
+				padding-top: 3rem;
+				margin-top: 4rem;
+				border-top: 2px solid var(--border);
+				color: var(--text-muted);
+				font-size: 1rem;
+			}
+
+			.footer a {
+				color: var(--accent);
+				font-weight: 500;
+			}
+
+			.footer a:hover {
+				color: var(--accent-hover);
+				text-decoration: underline;
+			}
+
+			/* Responsive */
+			@media (max-width: 768px) {
+				body {
+					padding: 3rem 1.25rem 5rem;
+				}
+
+				.headline {
+					font-size: clamp(2.25rem, 7vw, 3.5rem);
+				}
+
+				.skills h2,
+				.quick-start h2 {
+					font-size: 1.75rem;
+				}
+
+				.install-command {
+					min-width: auto;
+					width: 100%;
+					max-width: 100%;
+				}
+			}
+
+			@media (max-width: 600px) {
+				body {
+					padding: 2.5rem 1rem 4rem;
+				}
+
+				.headline {
+					font-size: 2.25rem;
+				}
+
+				.tagline {
+					font-size: 1rem;
+				}
+
+				.install-command {
+					flex-direction: column;
+					align-items: stretch;
+					gap: 0.75rem;
+					padding: 1rem;
+				}
+
+				.copy-button {
+					width: 100%;
+					align-self: stretch;
+				}
+
+				.skill {
+					padding: 1.25rem;
+				}
+
+				.quick-start li {
+					padding-left: 2.5rem;
+				}
+
+				.quick-start li::before {
+					font-size: 1.25rem;
+				}
+
+				.hero-logos {
+					flex-direction: column;
+					gap: 0.5rem;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<main id="main">
+			<!-- Terminal Hero -->
+			<header class="hero">
+				<h1 class="headline">DevAdvokit</h1>
+				<p class="tagline">Agent skills for DevRel practitioners. Set up once, generate forever.</p>
+				<div class="install-command">
+					<code>npx skills add phazonoverload/devadvokit</code>
+					<button class="copy-button" aria-label="Copy install command" aria-live="polite">Copy</button>
+				</div>
+				<div class="hero-logos">
+					<span class="hero-logos-label">Works with</span>
+					<div class="hero-logos-row">
+						<span class="hero-logo-icon" data-tooltip="Codex">
+							<svg
+								xmlns="http://www.w3.org/2000/svg"
+								width="24"
+								height="24"
+								viewBox="0 0 256 260"
+								preserveAspectRatio="xMidYMid"
+							>
+								<path
+									fill="currentColor"
+									d="M239.184 106.203a64.716 64.716 0 0 0-5.576-53.103C219.452 28.459 191 15.784 163.213 21.74A65.586 65.586 0 0 0 52.096 45.22a64.716 64.716 0 0 0-43.23 31.36c-14.31 24.602-11.061 55.634 8.033 76.74a64.665 64.665 0 0 0 5.525 53.102c14.174 24.65 42.644 37.324 70.446 31.36a64.72 64.72 0 0 0 48.754 21.744c28.481.025 53.714-18.361 62.414-45.481a64.767 64.767 0 0 0 43.229-31.36c14.137-24.558 10.875-55.423-8.083-76.483Zm-97.56 136.338a48.397 48.397 0 0 1-31.105-11.255l1.535-.87 51.67-29.825a8.595 8.595 0 0 0 4.247-7.367v-72.85l21.845 12.636c.218.111.37.32.409.563v60.367c-.056 26.818-21.783 48.545-48.601 48.601Zm-104.466-44.61a48.345 48.345 0 0 1-5.781-32.589l1.534.921 51.722 29.826a8.339 8.339 0 0 0 8.441 0l63.181-36.425v25.221a.87.87 0 0 1-.358.665l-52.335 30.184c-23.257 13.398-52.97 5.431-66.404-17.803ZM23.549 85.38a48.499 48.499 0 0 1 25.58-21.333v61.39a8.288 8.288 0 0 0 4.195 7.316l62.874 36.272-21.845 12.636a.819.819 0 0 1-.767 0L41.353 151.53c-23.211-13.454-31.171-43.144-17.804-66.405v.256Zm179.466 41.695-63.08-36.63L161.73 77.86a.819.819 0 0 1 .768 0l52.233 30.184a48.6 48.6 0 0 1-7.316 87.635v-61.391a8.544 8.544 0 0 0-4.4-7.213Zm21.742-32.69-1.535-.922-51.619-30.081a8.39 8.39 0 0 0-8.492 0L99.98 99.808V74.587a.716.716 0 0 1 .307-.665l52.233-30.133a48.652 48.652 0 0 1 72.236 50.391v.205ZM88.061 139.097l-21.845-12.585a.87.87 0 0 1-.41-.614V65.685a48.652 48.652 0 0 1 79.757-37.346l-1.535.87-51.67 29.825a8.595 8.595 0 0 0-4.246 7.367l-.051 72.697Zm11.868-25.58 28.138-16.217 28.188 16.218v32.434l-28.086 16.218-28.188-16.218-.052-32.434Z"
+								/>
+							</svg>
+						</span>
+						<span class="hero-logo-icon" data-tooltip="Claude Code">
+							<svg
+								xmlns="http://www.w3.org/2000/svg"
+								width="24"
+								height="24"
+								viewBox="0 0 256 257"
+								preserveAspectRatio="xMidYMid"
+							>
+								<path
+									fill="currentColor"
+									d="m50.228 170.321 50.357-28.257.843-2.463-.843-1.361h-2.462l-8.426-.518-28.775-.778-24.952-1.037-24.175-1.296-6.092-1.297L0 125.796l.583-3.759 5.12-3.434 7.324.648 16.202 1.101 24.304 1.685 17.629 1.037 26.118 2.722h4.148l.583-1.685-1.426-1.037-1.101-1.037-25.147-17.045-27.22-18.017-14.258-10.37-7.713-5.25-3.888-4.925-1.685-10.758 7-7.713 9.397.649 2.398.648 9.527 7.323 20.35 15.75L94.817 91.9l3.889 3.24 1.555-1.102.195-.777-1.75-2.917-14.453-26.118-15.425-26.572-6.87-11.018-1.814-6.61c-.648-2.723-1.102-4.991-1.102-7.778l7.972-10.823L71.42 0 82.05 1.426l4.472 3.888 6.61 15.101 10.694 23.786 16.591 32.34 4.861 9.592 2.592 8.879.973 2.722h1.685v-1.556l1.36-18.211 2.528-22.36 2.463-28.776.843-8.1 4.018-9.722 7.971-5.25 6.222 2.981 5.12 7.324-.713 4.73-3.046 19.768-5.962 30.98-3.889 20.739h2.268l2.593-2.593 10.499-13.934 17.628-22.036 7.778-8.749 9.073-9.657 5.833-4.601h11.018l8.1 12.055-3.628 12.443-11.342 14.388-9.398 12.184-13.48 18.147-8.426 14.518.778 1.166 2.01-.194 30.46-6.481 16.462-2.982 19.637-3.37 8.88 4.148.971 4.213-3.5 8.62-20.998 5.184-24.628 4.926-36.682 8.685-.454.324.519.648 16.526 1.555 7.065.389h17.304l32.21 2.398 8.426 5.574 5.055 6.805-.843 5.184-12.962 6.611-17.498-4.148-40.83-9.721-14-3.5h-1.944v1.167l11.666 11.406 21.387 19.314 26.767 24.887 1.36 6.157-3.434 4.86-3.63-.518-23.526-17.693-9.073-7.972-20.545-17.304h-1.36v1.814l4.73 6.935 25.017 37.59 1.296 11.536-1.814 3.76-6.481 2.268-7.13-1.297-14.647-20.544-15.1-23.138-12.185-20.739-1.49.843-7.194 77.448-3.37 3.953-7.778 2.981-6.48-4.925-3.436-7.972 3.435-15.749 4.148-20.544 3.37-16.333 3.046-20.285 1.815-6.74-.13-.454-1.49.194-15.295 20.999-23.267 31.433-18.406 19.702-4.407 1.75-7.648-3.954.713-7.064 4.277-6.286 25.47-32.405 15.36-20.092 9.917-11.6-.065-1.686h-.583L44.07 198.125l-12.055 1.555-5.185-4.86.648-7.972 2.463-2.593 20.35-13.999-.064.065Z"
+								/>
+							</svg>
+						</span>
+						<span class="hero-logo-icon" data-tooltip="Gemini CLI">
+							<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 296 298" fill="none">
+								<path
+									fill="currentColor"
+									d="M141.201 4.886c2.282-6.17 11.042-6.071 13.184.148l5.985 17.37a184.004 184.004 0 0 0 111.257 113.049l19.304 6.997c6.143 2.227 6.156 10.91.02 13.155l-19.35 7.082a184.001 184.001 0 0 0-109.495 109.385l-7.573 20.629c-2.241 6.105-10.869 6.121-13.133.025l-7.908-21.296a184 184 0 0 0-109.02-108.658l-19.698-7.239c-6.102-2.243-6.118-10.867-.025-13.132l20.083-7.467A183.998 183.998 0 0 0 133.291 26.28l7.91-21.394Z"
+								/>
+							</svg>
+						</span>
+						<span class="hero-logo-icon" data-tooltip="GitHub Copilot">
+							<svg
+								xmlns="http://www.w3.org/2000/svg"
+								width="24"
+								height="24"
+								viewBox="0 0 256 208"
+								preserveAspectRatio="xMidYMid"
+							>
+								<path
+									fill="currentColor"
+									d="M205.3 31.4c14 14.8 20 35.2 22.5 63.6 6.6 0 12.8 1.5 17 7.2l7.8 10.6c2.2 3 3.4 6.6 3.4 10.4v28.7a12 12 0 0 1-4.8 9.5C215.9 187.2 172.3 208 128 208c-49 0-98.2-28.3-123.2-46.6a12 12 0 0 1-4.8-9.5v-28.7c0-3.8 1.2-7.4 3.4-10.5l7.8-10.5c4.2-5.7 10.4-7.2 17-7.2 2.5-28.4 8.4-48.8 22.5-63.6C77.3 3.2 112.6 0 127.6 0h.4c14.7 0 50.4 2.9 77.3 31.4ZM128 78.7c-3 0-6.5.2-10.3.6a27.1 27.1 0 0 1-6 12.1 45 45 0 0 1-32 13c-6.8 0-13.9-1.5-19.7-5.2-5.5 1.9-10.8 4.5-11.2 11-.5 12.2-.6 24.5-.6 36.8 0 6.1 0 12.3-.2 18.5 0 3.6 2.2 6.9 5.5 8.4C79.9 185.9 105 192 128 192s48-6 74.5-18.1a9.4 9.4 0 0 0 5.5-8.4c.3-18.4 0-37-.8-55.3-.4-6.6-5.7-9.1-11.2-11-5.8 3.7-13 5.1-19.7 5.1a45 45 0 0 1-32-12.9 27.1 27.1 0 0 1-6-12.1c-3.4-.4-6.9-.5-10.3-.6Zm-27 44c5.8 0 10.5 4.6 10.5 10.4v19.2a10.4 10.4 0 0 1-20.8 0V133c0-5.8 4.6-10.4 10.4-10.4Zm53.4 0c5.8 0 10.4 4.6 10.4 10.4v19.2a10.4 10.4 0 0 1-20.8 0V133c0-5.8 4.7-10.4 10.4-10.4Zm-73-94.4c-11.2 1.1-20.6 4.8-25.4 10-10.4 11.3-8.2 40.1-2.2 46.2A31.2 31.2 0 0 0 75 91.7c6.8 0 19.6-1.5 30.1-12.2 4.7-4.5 7.5-15.7 7.2-27-.3-9.1-2.9-16.7-6.7-19.9-4.2-3.6-13.6-5.2-24.2-4.3Zm69 4.3c-3.8 3.2-6.4 10.8-6.7 19.9-.3 11.3 2.5 22.5 7.2 27a41.7 41.7 0 0 0 30 12.2c8.9 0 17-2.9 21.3-7.2 6-6.1 8.2-34.9-2.2-46.3-4.8-5-14.2-8.8-25.4-9.9-10.6-1-20 .7-24.2 4.3ZM128 56c-2.6 0-5.6.2-9 .5.4 1.7.5 3.7.7 5.7 0 1.5 0 3-.2 4.5 3.2-.3 6-.3 8.5-.3 2.6 0 5.3 0 8.5.3-.2-1.6-.2-3-.2-4.5.2-2 .3-4 .7-5.7-3.4-.3-6.4-.5-9-.5Z"
+								/>
+							</svg>
+						</span>
+						<span class="hero-logo-icon" data-tooltip="Antigravity">
+							<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 16 15" fill="none">
+								<path
+									fill="currentColor"
+									d="M14.0777 13.984C14.945 14.6345 16.2458 14.2008 15.0533 13.0084C11.476 9.53949 12.2349 0 7.79033 0C3.34579 0 4.10461 9.53949 0.527295 13.0084C-0.773543 14.3092 0.635692 14.6345 1.50293 13.984C4.86344 11.7076 4.64663 7.69664 7.79033 7.69664C10.934 7.69664 10.7172 11.7076 14.0777 13.984Z"
+								/>
+							</svg>
+						</span>
+						<span class="hero-logo-icon" data-tooltip="Cursor">
+							<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 466.73 532.09">
+								<path
+									fill="currentColor"
+									d="M457.43,125.94L244.42,2.96c-6.84-3.95-15.28-3.95-22.12,0L9.3,125.94c-5.75,3.32-9.3,9.46-9.3,16.11v247.99c0,6.65,3.55,12.79,9.3,16.11l213.01,122.98c6.84,3.95,15.28,3.95,22.12,0l213.01-122.98c5.75-3.32,9.3-9.46,9.3-16.11v-247.99c0-6.65-3.55-12.79-9.3-16.11h-.01ZM444.05,151.99l-205.63,356.16c-1.39,2.4-5.06,1.42-5.06-1.36v-233.21c0-4.66-2.49-8.97-6.53-11.31L24.87,145.67c-2.4-1.39-1.42-5.06,1.36-5.06h411.26c5.84,0,9.49,6.33,6.57,11.39h-.01Z"
+								/>
+							</svg>
+						</span>
+						<span class="hero-logo-icon" data-tooltip="OpenCode">
+							<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 240 300" fill="none">
+								<path d="M180 240H60V120H180V240Z" fill="#CFCECD" />
+								<path d="M180 60H60V240H180V60ZM240 300H0V0H240V300Z" fill="currentColor" />
+							</svg>
+						</span>
+					</div>
+				</div>
+			</header>
+
+			<!-- Quick Start -->
+			<section class="quick-start">
+				<h2>Quick Start</h2>
+				<ol>
+					<li>
+						<strong>Install the skills</strong>
+						<div class="code-snippet">
+							<code>npx skills add phazonoverload/devadvokit</code>
+							<button class="copy-icon" aria-label="Copy command" title="Copy">
+								<svg
+									xmlns="http://www.w3.org/2000/svg"
+									width="16"
+									height="16"
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								>
+									<rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+									<path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+								</svg>
+							</button>
+						</div>
+					</li>
+					<li>
+						<strong>Set up your context</strong>
+						<div class="code-snippet">
+							<code>/setup-devadvokit</code>
+							<button class="copy-icon" aria-label="Copy command" title="Copy">
+								<svg
+									xmlns="http://www.w3.org/2000/svg"
+									width="16"
+									height="16"
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								>
+									<rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+									<path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+								</svg>
+							</button>
+						</div>
+						<span class="note">Takes ~10 mins to get to know you</span>
+					</li>
+					<li>
+						<strong>Use the skills below</strong>
+						<span class="note">generate proposals, build outlines, create bios</span>
+					</li>
+				</ol>
+			</section>
+
+			<!-- Skills -->
+			<section class="skills">
+				<article class="skill">
+					<h3><code>/generate-cfp</code></h3>
+					<p>Generates complete conference proposals through structured Q&A.</p>
+					<ul>
+						<li>Produces: abstract, extended abstract, 3 title variants, learning outcomes</li>
+						<li>Checks content library for overlap with past work</li>
+						<li>Calibrated to session format and your speaker context</li>
+					</ul>
+				</article>
+
+				<article class="skill">
+					<h3><code>/build-talk-outline</code></h3>
+					<p>Turns CFP abstracts into timed, structured outlines.</p>
+					<ul>
+						<li>Applies Patrick Winston principles throughout</li>
+						<li>Includes demo risk blocks with fallback plans</li>
+						<li>Consolidated risk summary with contingency plan</li>
+					</ul>
+				</article>
+
+				<article class="skill">
+					<h3><code>/generate-bio</code></h3>
+					<p>Generates speaker/author bios through short Q&A.</p>
+					<ul>
+						<li>Controls for: format, length, person (first/third)</li>
+						<li>Employer focus scale (1-5): from company-led to company-light</li>
+						<li>Multiple output styles: conference profile, LinkedIn, team page, podcast intro</li>
+					</ul>
+				</article>
+			</section>
+
+			<!-- Footer -->
+			<footer class="footer">
+				<p>
+					Project by <a href="https://lws.io">Kevin Lewis</a> ·
+					<a href="https://github.com/phazonoverload/devadvokit">GitHub</a>
+				</p>
+			</footer>
+		</main>
+
+		<!-- JavaScript for copy buttons -->
+		<script>
+			document.addEventListener('DOMContentLoaded', function () {
+				// Main copy button in hero
+				const copyButton = document.querySelector('.copy-button')
+				const codeElement = document.querySelector('.install-command code')
+
+				if (copyButton && codeElement) {
+					copyButton.addEventListener('click', async function () {
+						const text = codeElement.textContent
+
+						try {
+							await navigator.clipboard.writeText(text)
+							copyButton.textContent = 'Copied!'
+							copyButton.classList.add('copied')
+
+							setTimeout(function () {
+								copyButton.textContent = 'Copy'
+								copyButton.classList.remove('copied')
+							}, 2000)
+						} catch (err) {
+							console.error('Failed to copy:', err)
+							copyButton.textContent = 'Error'
+							setTimeout(function () {
+								copyButton.textContent = 'Copy'
+							}, 2000)
+						}
+					})
+				}
+
+				// Copy icons in quick start
+				const copyIcons = document.querySelectorAll('.copy-icon')
+
+				copyIcons.forEach(function (icon) {
+					icon.addEventListener('click', async function () {
+						const codeEl = icon.previousElementSibling
+						if (!codeEl) return
+
+						const text = codeEl.textContent
+						const originalSVG = icon.innerHTML
+
+						try {
+							await navigator.clipboard.writeText(text)
+							icon.classList.add('copied')
+
+							// Swap to checkmark
+							icon.innerHTML =
+								'<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>'
+
+							setTimeout(function () {
+								icon.classList.remove('copied')
+								icon.innerHTML = originalSVG
+							}, 2000)
+						} catch (err) {
+							console.error('Failed to copy:', err)
+						}
+					})
+				})
+			})
+		</script>
+	</body>
 </html>
