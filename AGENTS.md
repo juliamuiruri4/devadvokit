@@ -10,7 +10,8 @@ DevAdvokit provides skills for DevRel practitioners:
 
 - `/setup-devadvokit` — one-time setup that writes your professional context to `~/.devadvokit.md`
 - `/generate-cfp` — generates a complete conference proposal through a structured Q&A
-- `/generate-bio` — generates a speaker or author bio with controls for length, person, and professional/personal balance
+- `/generate-bio` — generates a speaker or author bio with controls for length, person, and employer focus
+- `/build-talk-outline` — turns a CFP submission into a timed outline with demo risk assessments and Patrick Winston principles applied throughout
 
 All skills read `~/.devadvokit.md` at runtime. If it's missing, they stop and redirect to `/setup-devadvokit`.
 
@@ -30,10 +31,16 @@ devadvokit/
 │   │   └── reference/
 │   │       ├── cfp-evaluation-criteria.md
 │   │       └── cfp-anti-patterns.md
-│   └── generate-bio/
+│   ├── generate-bio/
+│   │   ├── SKILL.md
+│   │   └── reference/
+│   │       └── bio-contexts.md
+│   └── build-talk-outline/
 │       ├── SKILL.md
 │       └── reference/
-│           └── bio-contexts.md
+│           ├── outline-structure-patterns.md
+│           ├── demo-risk-patterns.md
+│           └── winston-talk-principles.md
 ├── shared/
 │   └── ai-antipatterns.md
 ├── AGENTS.md

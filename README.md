@@ -21,6 +21,14 @@ Generates a complete conference proposal through a structured brainstorming Q&A.
 
 Output is calibrated to the session format and grounded in your speaker context from `~/.devadvokit.md`.
 
+### `/build-talk-outline`
+
+Turns a CFP abstract or talk description into a fully structured outline with section timings. Produces:
+- Timed outline using the right structural pattern for the talk type
+- Patrick Winston principles applied throughout: empowerment promise opening, contributions close, the Winston Star (slogan, surprise, salient idea, symbol), vision/proof structure for persuasive talks, slide density check
+- Per-demo risk blocks with dependencies, failure modes, fallback plans, and prep checklists
+- Consolidated risk summary with critical path, time risk, and a concrete contingency plan
+
 ### `/generate-bio`
 
 Generates a speaker or author bio through a short Q&A. Controls for:
@@ -57,9 +65,10 @@ npx skills update
 
 1. Run `/setup-devadvokit` once. This creates `~/.devadvokit.md` with your DevRel context.
 2. Run `/generate-cfp` whenever you need a conference proposal.
-3. Run `/generate-bio` whenever you need a speaker or author bio.
+3. Run `/build-talk-outline` to turn a CFP into a structured, timed outline.
+4. Run `/generate-bio` whenever you need a speaker or author bio.
 
-Both skills read your context automatically — no re-entering your details each time.
+All skills read your context automatically — no re-entering your details each time.
 
 ---
 
