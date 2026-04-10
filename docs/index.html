@@ -260,7 +260,7 @@ main {
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: color 0.2s ease, background-color 0.2s ease;
+    transition: color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
 }
 
 .copy-icon:hover {
@@ -274,7 +274,19 @@ main {
 }
 
 .copy-icon.copied {
-    color: var(--accent);
+    color: #16a34a;
+    background: #dcfce7;
+    transform: scale(1.05);
+}
+
+.copy-icon.copied svg {
+    animation: checkmark 0.3s ease-out;
+}
+
+@keyframes checkmark {
+    0% { transform: scale(0); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
 }
 
 .quick-start .note {
@@ -549,13 +561,18 @@ main {
                     if (!codeEl) return;
                     
                     const text = codeEl.textContent;
+                    const originalSVG = icon.innerHTML;
                     
                     try {
                         await navigator.clipboard.writeText(text);
                         icon.classList.add('copied');
                         
+                        // Swap to checkmark
+                        icon.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+                        
                         setTimeout(function() {
                             icon.classList.remove('copied');
+                            icon.innerHTML = originalSVG;
                         }, 2000);
                     } catch (err) {
                         console.error('Failed to copy:', err);
