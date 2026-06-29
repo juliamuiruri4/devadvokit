@@ -4,7 +4,7 @@ description: Use when you want to discover content series across your existing w
 ---
 
 Before doing anything else:
-1. Check if `~/.devadvokit.md` exists.
+1. Check if `.devadvokit.md` exists in the current working directory.
 2. If it does, read it silently and use it throughout this skill.
 3. If it does not, stop and tell the user: "I need your DevRel context before I can run this skill. Please run /setup-devadvokit first."
 
@@ -24,7 +24,7 @@ The goal is finding the series hiding in your existing work.
 
 ## How This Skill Works
 
-This skill reads your content library from `~/.devadvokit.md` and finds patterns across it. You don't need to provide input content — the skill analyzes what's already in your library.
+This skill reads your content library from `.devadvokit.md` and finds patterns across it. You don't need to provide input content — the skill analyzes what's already in your library.
 
 ---
 
@@ -94,7 +94,7 @@ Suggest 1–2 series maximum.
 
 ## No Library Found
 
-If `~/.devadvokit.md` has no content library or an empty content library:
+If `.devadvokit.md` has no content library or an empty content library:
 
 > "Your content library is empty or very small. Add past talks, posts, videos, and other content using `/setup-devadvokit` so I can find series opportunities in your work."
 

@@ -4,7 +4,7 @@ description: Turn a CFP submission into a structured talk outline with section t
 ---
 
 Before doing anything else:
-1. Check if `~/.devadvokit.md` exists.
+1. Check if `.devadvokit.md` exists in the current working directory.
 2. If it does, read it silently and use it throughout this skill.
 3. If it does not, stop and tell the user: "I need your DevRel context before I can run this skill. Please run /setup-devadvokit first."
 
@@ -39,7 +39,7 @@ Ask these questions one at a time. Wait for each answer before moving on.
 
 ## Building the outline
 
-Use the CFP material, the Q&A answers, and the speaker context from `~/.devadvokit.md` to construct the outline. Before generating, consult `reference/outline-structure-patterns.md` to select the most appropriate structural pattern for the talk type and format.
+Use the CFP material, the Q&A answers, and the speaker context from `.devadvokit.md` to construct the outline. Before generating, consult `reference/outline-structure-patterns.md` to select the most appropriate structural pattern for the talk type and format.
 
 ### Timing rules
 

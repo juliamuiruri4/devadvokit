@@ -8,12 +8,12 @@ This repo contains AI agent skills for Developer Relations practitioners. Skills
 
 DevAdvokit provides skills for DevRel practitioners:
 
-- `/setup-devadvokit` — one-time setup that writes your professional context to `~/.devadvokit.md`
+- `/setup-devadvokit` — one-time setup that writes your professional context to `.devadvokit.md` in the current working directory
 - `/generate-cfp` — generates a complete conference proposal through a structured Q&A
 - `/generate-bio` — generates a speaker or author bio with controls for length, person, and employer focus
 - `/build-talk-outline` — turns a CFP submission into a timed outline with demo risk assessments and Patrick Winston principles applied throughout
 
-All skills read `~/.devadvokit.md` at runtime. If it's missing, they stop and redirect to `/setup-devadvokit`.
+All skills read `.devadvokit.md` from the current working directory at runtime. If it's missing, they stop and redirect to `/setup-devadvokit`.
 
 ---
 
@@ -72,7 +72,7 @@ Only `name` and `description` in frontmatter. Nothing else.
 
 ```
 Before doing anything else:
-1. Check if `~/.devadvokit.md` exists.
+1. Check if `.devadvokit.md` exists in the current working directory.
 2. If it does, read it silently and use it throughout this skill.
 3. If it does not, stop and tell the user: "I need your DevRel context before I can run this skill. Please run /setup-devadvokit first."
 ```
@@ -87,9 +87,9 @@ Before presenting any output, read `../../shared/ai-antipatterns.md` and silentl
 
 ---
 
-## The `~/.devadvokit.md` file
+## The `.devadvokit.md` file
 
-Written by `/setup-devadvokit` to the user's home directory. Contains:
+Written by `/setup-devadvokit` to the current working directory. Contains:
 
 - **Identity** — name, current role, current company, company one-liner, years in DevRel, location
 - **Background** — current role specialisms, previous roles, career-wide specialisms

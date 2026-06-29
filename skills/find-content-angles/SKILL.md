@@ -4,7 +4,7 @@ description: Use when you have a single piece of content (blog post, talk, case 
 ---
 
 Before doing anything else:
-1. Check if `~/.devadvokit.md` exists.
+1. Check if `.devadvokit.md` exists in the current working directory.
 2. If it does, read it silently and use it throughout this skill.
 3. If it does not, stop and tell the user: "I need your DevRel context before I can run this skill. Please run /setup-devadvokit first."
 
@@ -65,7 +65,7 @@ For each pivot:
 - How the same insight serves them differently
 - A working title for this angle
 
-Ground pivots in your actual audience knowledge from `~/.devadvokit.md`.
+Ground pivots in your actual audience knowledge from `.devadvokit.md`.
 
 ### 3. Controversy Check
 
@@ -92,7 +92,7 @@ List 3–5 assumptions your piece makes that readers might not share. For each:
 
 ## Content Library Check
 
-Scan the content library in `~/.devadvokit.md`. If any existing content covers similar angles or themes:
+Scan the content library in `.devadvokit.md`. If any existing content covers similar angles or themes:
 
 > "This overlaps with [title] ([year]) — consider whether this angle adds something new or whether you're retreading ground."
 

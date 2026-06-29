@@ -1,11 +1,11 @@
 ---
 name: setup-devadvokit
-description: One-time setup skill that builds your DevRel context file (~/.devadvokit.md) through a guided Q&A. All other DevAdvokit skills read this file — run this first.
+description: One-time setup skill that builds your DevRel context file (.devadvokit.md) through a guided Q&A. All other DevAdvokit skills read this file — run this first.
 ---
 
-Run an interactive setup to capture your DevRel context and content library. The output is written to `~/.devadvokit.md` and read automatically by every other DevAdvokit skill.
+Run an interactive setup to capture your DevRel context and content library. The output is written to `.devadvokit.md` in the current working directory and read automatically by every other DevAdvokit skill.
 
-If `~/.devadvokit.md` already exists, do not overwrite it without asking first. Offer to update individual sections or append to the content library instead.
+If `.devadvokit.md` already exists in the current working directory, do not overwrite it without asking first. Offer to update individual sections or append to the content library instead.
 
 ---
 
@@ -51,7 +51,7 @@ Repeat until the user enters a blank title. Confirm the total count of items add
 
 ## Output
 
-Write the following to `~/.devadvokit.md`:
+Write the following to `.devadvokit.md` in the current working directory:
 
 ```markdown
 # DevAdvokit Context
@@ -90,7 +90,8 @@ Write the following to `~/.devadvokit.md`:
 
 Fill in all fields with the user's answers. If the content library is empty, include the table header with a note: "No content added yet."
 
-Confirm to the user once the file has been written and where it lives (`~/.devadvokit.md`).
+Confirm to the user once the file has been written and where it lives (`.devadvokit.md` in the current working directory).
+Also remind the user to add `.devadvokit.md` to their project's `.gitignore` to avoid accidentally committing personal context to version control.
 
 ---
 
