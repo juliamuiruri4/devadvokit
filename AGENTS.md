@@ -9,6 +9,7 @@ This repo contains AI agent skills for Developer Relations practitioners. Skills
 DevAdvokit provides skills for DevRel practitioners:
 
 - `/setup-devadvokit` — one-time setup that writes your professional context to `.devadvokit.md` in the current working directory
+- `/cfp-manager` — reviews the weekly msTE CFP email, checks your calendar, evaluates opportunities against your work and interests, and drafts proposals for the ones worth pursuing
 - `/generate-cfp` — generates a complete conference proposal through a structured Q&A
 - `/generate-bio` — generates a speaker or author bio with controls for length, person, and employer focus
 - `/build-talk-outline` — turns a CFP submission into a timed outline with demo risk assessments and Patrick Winston principles applied throughout
@@ -22,6 +23,11 @@ All skills read `.devadvokit.md` from the current working directory at runtime. 
 ```
 devadvokit/
 ├── skills/
+│   ├── cfp-manager/
+│   │   ├── SKILL.md
+│   │   └── reference/
+│   │       ├── alignment-criteria.md
+│   │       └── travel-cost-guide.md
 │   ├── setup-devadvokit/
 │   │   ├── SKILL.md
 │   │   └── reference/

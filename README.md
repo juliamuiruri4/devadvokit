@@ -1,10 +1,23 @@
 # DevAdvokit
 
-AI agent skills for Developer Relations practitioners. Set up your context once, then generate conference proposals and speaker bios on demand.
+AI agent skills for Developer Relations practitioners. Set up your context once, then generate conference proposals, evaluate speaking opportunities, and create speaker bios on demand.
 
 ---
 
 ## Skills
+
+### `/cfp-manager`
+
+Reviews the latest weekly msTE Call for Proposals and Event Support email from mste@microsoft.com, checks your calendar, evaluates each opportunity against your work and interests, and produces a ranked recommendation list with drafted proposals ready to submit.
+
+Connects to WorkIQ (for email and calendar) and Slack (for recent context) — requires both MCP servers to be configured.
+
+Run it every Monday after the weekly email arrives. Produces for each recommended opportunity:
+- Full event and CFP details
+- Alignment score and "Why We Should Participate" pitch for the DevRel XLT
+- Travel cost estimate (USD)
+- Business justification
+- Drafted CFP proposal: abstract, extended abstract, title variants, learning outcomes
 
 ### `/setup-devadvokit`
 
@@ -104,13 +117,14 @@ npx skills update
 ## Quick start
 
 1. Run `/setup-devadvokit` in your project directory. This creates `.devadvokit.md` with your DevRel context.
-2. Run `/generate-cfp` whenever you need a conference proposal.
-3. Run `/build-talk-outline` to turn a CFP into a structured, timed outline.
-4. Run `/generate-bio` whenever you need a speaker or author bio.
-5. Run `/repurpose-talk` after delivering a talk to generate blog outlines, social posts, and newsletter sections.
-6. Run `/find-content-angles` to extract multiple angles from a single content piece.
-7. Run `/find-series-opportunities` to discover series patterns across your content library.
-8. Run `/turn-incident-into-content` to convert user problems into shareable content.
+2. Run `/cfp-manager` every Monday to process the weekly msTE CFP email and get ranked recommendations with drafted proposals.
+3. Run `/generate-cfp` whenever you need a conference proposal for a specific event.
+4. Run `/build-talk-outline` to turn a CFP into a structured, timed outline.
+5. Run `/generate-bio` whenever you need a speaker or author bio.
+6. Run `/repurpose-talk` after delivering a talk to generate blog outlines, social posts, and newsletter sections.
+7. Run `/find-content-angles` to extract multiple angles from a single content piece.
+8. Run `/find-series-opportunities` to discover series patterns across your content library.
+9. Run `/turn-incident-into-content` to convert user problems into shareable content.
 
 All skills read your context automatically — no re-entering your details each time.
 
