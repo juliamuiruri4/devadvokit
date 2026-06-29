@@ -4,7 +4,7 @@ description: Use when you've delivered a talk and want to convert it into blog p
 ---
 
 Before doing anything else:
-1. Check if `~/.devadvokit.md` exists.
+1. Check if `.devadvokit.md` exists in the current working directory.
 2. If it does, read it silently and use it throughout this skill.
 3. If it does not, stop and tell the user: "I need your DevRel context before I can run this skill. Please run /setup-devadvokit first."
 
@@ -87,7 +87,7 @@ One paragraph (4–6 sentences) for republishing on a third-party publication. I
 
 ## Content Library Check
 
-Scan the content library in `~/.devadvokit.md`. If any existing content covers similar ground:
+Scan the content library in `.devadvokit.md`. If any existing content covers similar ground:
 
 > "This overlaps with [title] ([year]) — consider cross-linking or positioning as an update / deeper dive."
 

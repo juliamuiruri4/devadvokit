@@ -4,7 +4,7 @@ description: Use when you've solved a user problem, answered a support question,
 ---
 
 Before doing anything else:
-1. Check if `~/.devadvokit.md` exists.
+1. Check if `.devadvokit.md` exists in the current working directory.
 2. If it does, read it silently and use it throughout this skill.
 3. If it does not, stop and tell the user: "I need your DevRel context before I can run this skill. Please run /setup-devadvokit first."
 
@@ -66,7 +66,7 @@ A longer framework for a blog post or deep-dive content.
 
 **The transferable lesson:** [1 paragraph on what this teaches more broadly]
 
-**Audience:** [Who would benefit from this, based on both the user and your audience in `~/.devadvokit.md`]
+**Audience:** [Who would benefit from this, based on both the user and your audience in `.devadvokit.md`]
 
 ### 3. Format Recommendation
 
@@ -99,7 +99,7 @@ Choose ONE primary recommendation and explain why:
 
 ## Content Library Check
 
-Scan the content library in `~/.devadvokit.md`. If you've already covered this specific problem:
+Scan the content library in `.devadvokit.md`. If you've already covered this specific problem:
 
 > "You covered this in [title] ([year]) — consider whether this adds new information or updates the existing piece."
 

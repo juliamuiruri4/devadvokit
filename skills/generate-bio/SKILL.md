@@ -4,7 +4,7 @@ description: Generate a speaker or author bio through a short Q&A. Controls for 
 ---
 
 Before doing anything else:
-1. Check if `~/.devadvokit.md` exists.
+1. Check if `.devadvokit.md` exists in the current working directory.
 2. If it does, read it silently and use it throughout this skill.
 3. If it does not, stop and tell the user: "I need your DevRel context before I can run this skill. Please run /setup-devadvokit first."
 
@@ -36,7 +36,7 @@ Ask these questions one at a time. Wait for each answer before asking the next.
 
 ## Generating the bio
 
-Use the answers to the Q&A and the context from `~/.devadvokit.md` to produce the bio. Apply the scale as follows:
+Use the answers to the Q&A and the context from `.devadvokit.md` to produce the bio. Apply the scale as follows:
 
 **Scale 1:**
 Open with the company and current role. Frame expertise in terms of what the speaker does at this employer. Previous roles and career-wide specialisms appear only if space allows, and only in support of the current role. Location and hobbies may appear if the format and length suit it, but the employer is the primary anchor.
@@ -51,7 +51,7 @@ Current role is stated clearly but doesn't dominate. Career-wide specialisms, ar
 Lead with career-wide expertise and what the speaker is known for. Current role appears, but later and without emphasis — one mention, no repetition. Previous roles and cross-career themes are as prominent or more prominent than the current position.
 
 **Scale 5:**
-The current employer is noted but not foregrounded. Open with the speaker's identity, expertise, and reputation in the field — not their job title. The bio could largely hold if they changed employers tomorrow. Use the full breadth of career-wide specialisms, notable work, and personal context from `~/.devadvokit.md`.
+The current employer is noted but not foregrounded. Open with the speaker's identity, expertise, and reputation in the field — not their job title. The bio could largely hold if they changed employers tomorrow. Use the full breadth of career-wide specialisms, notable work, and personal context from `.devadvokit.md`.
 
 Calibrate length and structure to the format given in question 1 — a conference speaker bio reads differently from a LinkedIn about section. Consult `reference/bio-contexts.md` for format-specific guidance.
 

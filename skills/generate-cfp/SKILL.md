@@ -4,7 +4,7 @@ description: Generate a complete conference proposal through a structured brains
 ---
 
 Before doing anything else:
-1. Check if `~/.devadvokit.md` exists.
+1. Check if `.devadvokit.md` exists in the current working directory.
 2. If it does, read it silently and use it throughout this skill.
 3. If it does not, stop and tell the user: "I need your DevRel context before I can run this skill. Please run /setup-devadvokit first."
 
@@ -44,7 +44,7 @@ Produce all of the following once the Q&A is complete.
 3–5 bullet points. Concrete and specific. Each starts with a strong verb. "Understand how to..." is weak; "Run a competitor pricing audit using publicly available data" is strong.
 
 ### 5. Content library check
-Scan the content library in `~/.devadvokit.md`. If any existing content covers similar ground, note it at the end:
+Scan the content library in `.devadvokit.md`. If any existing content covers similar ground, note it at the end:
 
 > "This overlaps with [title] ([year]) — you may want to position this as an update or take a different angle."
 
