@@ -122,4 +122,4 @@ A plain Markdown file in your project directory. Contains your professional iden
 
 The file is never overwritten without confirmation. On repeat runs, the setup skill offers to update individual sections or append new content to the library.
 
-`.devadvokit.md` is in `.gitignore` — it won't be committed even if you run the skills from inside a repo you're working in.
+Add `.devadvokit.md` to your project's `.gitignore` to avoid accidentally committing your personal context to version control.

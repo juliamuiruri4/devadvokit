@@ -91,6 +91,7 @@ Write the following to `.devadvokit.md` in the current working directory:
 Fill in all fields with the user's answers. If the content library is empty, include the table header with a note: "No content added yet."
 
 Confirm to the user once the file has been written and where it lives (`.devadvokit.md` in the current working directory).
+Also remind the user to add `.devadvokit.md` to their project's `.gitignore` to avoid accidentally committing personal context to version control.
 
 ---
 
