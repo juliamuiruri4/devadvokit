@@ -79,6 +79,18 @@ Converts user problems and support interactions into shareable content. Produces
 
 Separates the tactical fix from the transferable lesson.
 
+### `/cfp-manager`
+
+Weekly CFP pipeline for DevRel practitioners subscribed to a recurring speaking opportunities email. In a single pass, it:
+
+1. **Reads** the latest CFP email (via WorkIQ MCP) and extracts structured data for every opportunity — event name, dates, format, location, deadline, CFP URL, and more
+2. **Screens** each opportunity against your work calendar (via WorkIQ MCP) and removes conflicts where virtual attendance isn't an option
+3. **Scores** remaining opportunities against your current work, interests, and strategic priorities — pulling context from WorkIQ, Slack, and your `.devadvokit.md`
+4. **Drafts** a full CFP proposal for every recommended opportunity using the `/generate-cfp` skill logic inline
+5. **Returns** a ranked recommendation list with event descriptions, participation suggestions, travel cost estimates, business justifications, and ready-to-submit CFP drafts
+
+Run this every Monday after the msTE email arrives. Requires WorkIQ MCP Server and Slack MCP Server for full functionality.
+
 ---
 
 ## Installation
@@ -111,6 +123,7 @@ npx skills update
 6. Run `/find-content-angles` to extract multiple angles from a single content piece.
 7. Run `/find-series-opportunities` to discover series patterns across your content library.
 8. Run `/turn-incident-into-content` to convert user problems into shareable content.
+9. Run `/cfp-manager` every Monday to process the weekly CFP email and get a ranked list of opportunities with drafted proposals.
 
 All skills read your context automatically — no re-entering your details each time.
 

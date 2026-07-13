@@ -12,6 +12,7 @@ DevAdvokit provides skills for DevRel practitioners:
 - `/generate-cfp` — generates a complete conference proposal through a structured Q&A
 - `/generate-bio` — generates a speaker or author bio with controls for length, person, and employer focus
 - `/build-talk-outline` — turns a CFP submission into a timed outline with demo risk assessments and Patrick Winston principles applied throughout
+- `/cfp-manager` — weekly CFP pipeline that reads the msTE CFP email, checks your calendar, scores alignment, and drafts proposals — returning a ranked recommendation list
 
 All skills read `.devadvokit.md` from the current working directory at runtime. If it's missing, they stop and redirect to `/setup-devadvokit`.
 
@@ -35,12 +36,18 @@ devadvokit/
 │   │   ├── SKILL.md
 │   │   └── reference/
 │   │       └── bio-contexts.md
-│   └── build-talk-outline/
+│   ├── build-talk-outline/
+│   │   ├── SKILL.md
+│   │   └── reference/
+│   │       ├── outline-structure-patterns.md
+│   │       ├── demo-risk-patterns.md
+│   │       └── winston-talk-principles.md
+│   └── cfp-manager/
 │       ├── SKILL.md
 │       └── reference/
-│           ├── outline-structure-patterns.md
-│           ├── demo-risk-patterns.md
-│           └── winston-talk-principles.md
+│           ├── cfp-scoring-rubric.md
+│           ├── travel-cost-benchmarks.md
+│           └── output-format.md
 ├── shared/
 │   └── ai-antipatterns.md
 ├── AGENTS.md
